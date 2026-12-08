@@ -28,6 +28,15 @@ export function localizedPath(locale: Locale, path: string) {
   return `/pt${path}`;
 }
 
+export function switchLocalePath(currentPath: string, targetLocale: Locale) {
+  const normalized = currentPath.startsWith("/pt/")
+    ? currentPath.slice(3)
+    : currentPath === "/pt"
+      ? "/"
+      : currentPath || "/";
+  return localizedPath(targetLocale, normalized.startsWith("/") ? normalized : `/${normalized}`);
+}
+
 export function alternatePaths(path: string) {
   // path is the en path: "/" or "/projects/slug/"
   return {

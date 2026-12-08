@@ -33,6 +33,7 @@ export const site = {
   location: "Teresópolis, RJ, Brazil",
   github: "https://github.com/Vituali",
   linkedin: "https://linkedin.com/in/victorhen",
+  email: "contato@moonflare.com.br",
 };
 
 export const projects: Project[] = [
@@ -269,15 +270,14 @@ export const archive: { title: string; description: string; stack: string[]; hre
     description:
       "Browser extension to transfer and assist structured data entry between CRM and SGP workflows, with operator review before submission.",
     stack: ["TypeScript", "React", "Vite", "Chrome Extension"],
-    href: "https://github.com/Vituali/Projeto-Comercial",
-    note: "Public repository; operational usage details not publicly quantified.",
+    note: "Private",
   },
   {
     title: "SGP Audit & SVA Prototype",
     description:
       "Prototype extension exploring migration eligibility checks and SVA auditing flows across SGP environments.",
     stack: ["React", "TypeScript", "Vite", "Chrome Extension"],
-    href: "https://github.com/Vituali/Projeto-auditoria-migracao",
+    note: "Private",
   },
   {
     title: "AIClip",

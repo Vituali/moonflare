@@ -35,7 +35,10 @@ export type Dictionary = {
     nav: { projects: string; approach: string; about: string; skills: string; contact: string; github: string };
     homeAria: string;
     heroEyebrow: string;
+    heroLine1: string;
+    heroLine2: string;
     heroIntro: string;
+    scrollCue: string;
     ctaProjects: string;
     ctaAbout: string;
     focusTitle: string;
@@ -47,6 +50,20 @@ export type Dictionary = {
     featuredIntro: string;
     readCaseStudy: string;
     source: string;
+    workstationEyebrow: string;
+    workstationTitle: string;
+    workstationIntro: string;
+    workstationSceneLabel: string;
+    workstationStatusSkinned: string;
+    workstationStatusGlb: string;
+    workstationMountHint: string;
+    workstationCamWide: string;
+    workstationCamShoulder: string;
+    workstationCamKeys: string;
+    workstationFallbackTitle: string;
+    workstationFallbackDesc: string;
+    workstationReducedMotion: string;
+    stagePrefix: string;
     approachEyebrow: string;
     approachTitle: string;
     approachIntro: string;
@@ -64,10 +81,13 @@ export type Dictionary = {
     developing: string;
     archiveEyebrow: string;
     archiveTitle: string;
+    archiveSubtitle: string;
     archiveIntro: string;
     repository: string;
     contactEyebrow: string;
     contactTitle: string;
+    contactHeadline: string;
+    contactSubheadline: string;
     contactIntro: string;
     contactGithubDesc: string;
     contactLinkedinDesc: string;
@@ -75,6 +95,7 @@ export type Dictionary = {
     contactEmailDesc: string;
     availableOnRequest: string;
     footerBuiltBy: string;
+    footerTop: string;
     backToProjects: string;
     evidenceNote: string;
     context: string;
@@ -110,8 +131,11 @@ const en: Dictionary = {
     nav: { projects: "Projects", approach: "Approach", about: "About", skills: "Skills", contact: "Contact", github: "GitHub" },
     homeAria: "Moonflare Development home",
     heroEyebrow: "Moonflare Development",
+    heroLine1: "Engineering systems.",
+    heroLine2: "Automating complexity.",
     heroIntro:
       "I’m Victor Henrique, an IT Solutions Analyst and Mechatronics Engineering student based in Teresópolis, Brazil. I design and build software, integrations, and automation that connect operational needs with reliable systems.",
+    scrollCue: "Scroll to explore systems",
     ctaProjects: "View projects",
     ctaAbout: "About me",
     focusTitle: "Focus",
@@ -127,8 +151,23 @@ const en: Dictionary = {
     featuredTitle: "Featured projects",
     featuredIntro:
       "Engineering case studies based on verified work. Private projects are described at a high level without confidential details; metrics are included only when publicly evidenced.",
-    readCaseStudy: "Read case study →",
+    readCaseStudy: "Read case study",
     source: "Source",
+    workstationEyebrow: "Interactive 3D Environment · SkinnedMesh + GLB/GLTF Ready",
+    workstationTitle: "Systems in motion",
+    workstationIntro:
+      "Real-time Three.js workstation featuring a skeletal SkinnedMesh developer rig with vertex deformation, synchronized mechanical keycap actuation, dynamic Moonflare lighting (#E05A66), and a GLTFLoader mount for external rigged GLB/GLTF assets.",
+    workstationSceneLabel: "THREE.JS SKINNED WORKSTATION",
+    workstationStatusSkinned: "STATUS: PROCEDURAL SKINNEDMESH RIG (ACTIVE)",
+    workstationStatusGlb: "STATUS: EXTERNAL GLB RIG ACTIVE (AnimationMixer)",
+    workstationMountHint: "MOUNT: /models/developer-workstation.glb · SkinnedMesh + AnimationMixer",
+    workstationCamWide: "Wide Studio",
+    workstationCamShoulder: "Over-Shoulder",
+    workstationCamKeys: "Mechanical Keys",
+    workstationFallbackTitle: "3D Workstation Unavailable",
+    workstationFallbackDesc: "WebGL is disabled or unsupported in this browser. The portfolio remains fully accessible.",
+    workstationReducedMotion: "Reduced motion active — static workstation frame rendered.",
+    stagePrefix: "STAGE",
     approachEyebrow: "How I work",
     approachTitle: "Engineering approach",
     approachIntro:
@@ -162,20 +201,24 @@ const en: Dictionary = {
       "Grouped by area and separated into practical experience and topics I’m actively developing. I avoid rating skills numerically.",
     practical: "Practical experience",
     developing: "Currently developing",
-    archiveEyebrow: "More work",
+    archiveEyebrow: "More work · Project archive",
     archiveTitle: "Project archive",
+    archiveSubtitle: "Public & prototype repositories",
     archiveIntro:
       "Additional public and prototype work. Included for completeness; depth varies by repository maturity and available evidence.",
     repository: "Repository →",
     contactEyebrow: "Get in touch",
     contactTitle: "Contact",
+    contactHeadline: "Have a complex system in mind?",
+    contactSubheadline: "Let’s turn complexity into something that works.",
     contactIntro: "Open to engineering conversations and international opportunities. I prefer direct, verified channels.",
     contactGithubDesc: "Repositories, code, and public work.",
     contactLinkedinDesc: "Professional profile and messages.",
     contactEmailTitle: "Email",
-    contactEmailDesc: "A public email address is not listed in verified sources; please reach out via LinkedIn or GitHub.",
-    availableOnRequest: "Available on request",
+    contactEmailDesc: "Direct inquiries and engineering conversations.",
+    availableOnRequest: "contato@moonflare.com.br",
     footerBuiltBy: "Built by Victor Henrique.",
+    footerTop: "TOP ↑",
     backToProjects: "← Back to projects",
     evidenceNote: "Evidence note:",
     context: "Context",
@@ -200,57 +243,76 @@ const en: Dictionary = {
       slug: "nexus",
       title: "Nexus — Integrated Telecom Operations Platform",
       summary:
-        "A private, multi-service platform for telecom operations combining CRM workflows, knowledge management, network visibility, and operational automation.",
+        "A private monorepo platform for telecom operations uniting a Next.js 16 CRM, a Python network-telemetry bot, a Chrome MV3 workflow extension, and versioned JSON contracts — deployed via self-hosted GitHub Actions.",
       statusLabel: "Professional",
       visibilityLabel: "Private",
       featured: true,
       domains: ["Software", "Systems Architecture", "Infrastructure", "Automation"],
-      stack: ["Next.js", "React", "TypeScript", "Python", "PostgreSQL", "Drizzle ORM", "Docker", "GitHub Actions", "Zod"],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 16",
+        "Drizzle ORM",
+        "Python 3.11",
+        "Chrome Extension (MV3)",
+        "Zod",
+        "Docker Compose",
+        "Caddy",
+        "GitHub Actions",
+        "Sentry",
+      ],
       context:
-        "Active internal work at ATI Internet. Nexus is described here at a high level based on verified profile and repository documentation; source code and operational details are private.",
+        "Active internal platform at ATI Internet designed to replace a fragmented AppSheet-based commercial workflow with a unified operations hub connecting lead management, network inventory (OLT/PON), neighborhood market-share analytics, and field-service workflows — while keeping customer PII strictly local.",
       problem:
-        "Telecom operations involved fragmented workflows across customer service, commercial management, network data, and internal documentation, creating manual effort and inconsistent operational visibility.",
+        "Legacy operations depended on manual copy-paste between a commercial CRM and a provisioning system (SGP), with no audit trail, fragmented visibility into network quality, and slow, error-prone manual reporting across spreadsheets and isolated tools.",
       constraints: [
-        "Must integrate with existing operational systems and processes rather than replace them all at once.",
-        "Operational data handling requires care: workflows should avoid exposing personal or sensitive customer information.",
-        "Deployment and changes need to be reliable in a real production environment.",
+        "LGPD privacy boundary: only aggregated neighborhood counts and optical metrics may cross service boundaries; zero customer PII in inter-service payloads.",
+        "Single-node production VPS without Kubernetes or managed databases: all stateful services are co-located, requiring explicit in-memory limits and documented scaling trade-offs.",
+        "Legacy provisioning and admin systems cannot be modified directly — integrations must rely on read-only collection or controlled write interfaces.",
+        "The telemetry bot must remain operationally stable while the web CRM iterates rapidly, requiring strict contract-first discipline for cross-service changes.",
       ],
       architecture: [
-        "Web CRM built with Next.js and React for operational, commercial, and metrics workflows.",
-        "Python services (including the Fibrinha bot) for automation, data collection, and integrations.",
-        "PostgreSQL as the primary data store with schema-driven data access.",
-        "Versioned inter-service contracts (JSON schemas/samples) to formalize communication boundaries.",
-        "Docker-based deployment with CI/CD automation and self-hosted runners for production delivery.",
-        "Chrome extension components to connect browser workflows with internal systems where appropriate.",
+        "Six-part monorepo separating web CRM, Python telemetry bot and collectors, Chrome MV3 extension, versioned JSON contracts, Docker/Caddy infrastructure, and living documentation.",
+        "Single-node production deployment using Docker Compose behind a Caddy reverse proxy with network allowlisting and TLS.",
+        "Versioned JSON contract samples validated by both producer (bot) and consumer (CRM), with breaking changes gated behind versioned endpoints and migrations.",
+        "Python collector service gathers network/optical telemetry via authenticated HTTP, computes neighborhood aggregates and OLT/PON metrics, and pushes sanitized payloads to token-protected CRM ingest endpoints.",
+        "Purely client-side Chrome MV3 extension fetches structured lead records via revocable per-user Bearer tokens and assists SGP form entry inside a Shadow DOM overlay with operator review.",
+        "Dual-layer RBAC combining Edge middleware redirects for UX with server-side Node authorization guards backed by database permissions and per-user visibility scoping.",
       ],
       decisions: [
-        "Adopted a contract-first approach for inter-service communication to reduce integration drift.",
-        "Separated concerns across web, bot, extension, and infrastructure modules within a monorepo.",
-        "Used role-based access control and documentation gates to support governance and maintainability.",
-        "Prioritized aggregated operational telemetry over personal data in integrations.",
+        "Enforced contract-first development: every cross-service payload change starts in shared contract samples and consumer tests before producer deployment to prevent integration drift.",
+        "Adopted a hybrid Next.js architecture (static shell with dynamic server/client data fetching) to preserve httpOnly cookie sessions and middleware-backed RBAC.",
+        "Used atomic file replacement for critical bot state and Drizzle ORM with idempotent bootstrap migrations suited to single-node operations.",
+        "Replaced fragile DOM scraping of the CRM with revocable per-user API tokens for the browser extension, avoiding CORS issues and surviving UI changes.",
+        "Automated delivery through a self-hosted GitHub Actions runner on the production host (push to main → build → health checks) instead of manual SSH deployments.",
       ],
       implementation: [
-        "Implemented modules for commercial workflows, metrics/market views, CS/NOC inventory visibility, task tracking, and an integrated knowledge base.",
-        "Built automation and ingestion flows that push structured, aggregated data into the platform.",
-        "Established CI checks, deployment workflows, and operational documentation practices.",
+        "CRM modules covering Commercial leads (deduplication and audit timeline), Metrics (funnel and neighborhood market share), CS/NOC (OLT/PON mirror and optical RX telemetry), daily OS Audit queue with anti-replay safeguards, Kanban Tasks, and a headless Wiki with rich-text editing and rollback.",
+        "Python operations bot with Discord slash commands, scheduled periodic collectors, and pure-Python calculation modules decoupled from Discord dependencies for deterministic testing.",
+        "Chrome MV3 extension built with React 19, Vite/CRXJS, Shadow DOM UI, config-driven field mapping with runtime dependency resolution, address/CEP parsing, and PPPoE login candidate generation.",
+        "Observability with PII-scrubbed Sentry error reporting across server and extension, plus a health endpoint monitoring database connectivity, container status, and disk thresholds.",
+        "Documentation-as-code workflow syncing repository Markdown into the internal Wiki and enforcing documentation updates via CI pull-request gates.",
       ],
       challenges: [
-        "Evolving architecture while the platform is actively used in operations.",
-        "Bridging legacy and modern systems without disrupting day-to-day work.",
-        "Balancing delivery speed with reliability, access control, and maintainability.",
+        "Designing LGPD-compliant inter-service aggregates (neighborhood counts and OLT/PON optical metrics) that deliver operational insight with zero customer PII.",
+        "Operating reliably under single-node constraints (in-memory rate limiting, fixed-window JWT sessions, no horizontal scaling) while documenting a clean migration path as load grows.",
+        "Integrating against legacy HTML-only interfaces without official APIs, mitigated through config-driven selectors, robust UI event simulation, and fixture-based tests.",
       ],
       outcomes: [
-        "A unified internal platform direction that brings multiple operational domains into one system.",
-        "Documented engineering practices (contracts, CI/CD, modular structure) supporting ongoing development.",
-        "Specific business metrics are not publicly disclosed.",
+        "Unified internal platform replacing manual AppSheet-to-SGP workflows with auditable lead management, operator-reviewed extension sync, and automated telemetry dashboards.",
+        "Zero PII leakage across service boundaries verified by contract tests and LGPD fixture gates in CI.",
+        "Automated main-branch deployment pipeline with post-deploy health validation and documented rollback procedures.",
+        "Specific operational and business metrics (market share percentages, box counts, optical quality figures) are not publicly disclosed.",
       ],
       lessons: [
-        "Clear contracts and boundaries make distributed operational systems easier to evolve.",
-        "Automation delivers the most value when it fits existing human workflows instead of fighting them.",
-        "Documentation and governance are part of the system, not an afterthought.",
+        "Contract-first development with shared samples executed as tests is the most reliable safeguard against cross-service drift.",
+        "Single-node production is practical and maintainable for internal tools when designed explicitly (idempotent migrations, atomic writes, documented limits).",
+        "Using a browser extension as a user-mediated integration layer eliminates CORS and data-residency friction while keeping human operators in control.",
+        "Treating documentation as code — synced to an internal wiki and checked in CI — preserves architectural decisions over time.",
       ],
       evidenceNote:
-        "High-level summary only. Verified via public profile description and repository documentation; confidential operational details omitted.",
+        "High-level engineering summary only; confidential operational details, source code, internal infrastructure identifiers, and quantitative business metrics are omitted.",
     },
     {
       slug: "ati-v2",
@@ -405,15 +467,14 @@ const en: Dictionary = {
       description:
         "Browser extension to transfer and assist structured data entry between CRM and SGP workflows, with operator review before submission.",
       stack: ["TypeScript", "React", "Vite", "Chrome Extension"],
-      href: "https://github.com/Vituali/Projeto-Comercial",
-      note: "Public repository; operational usage details not publicly quantified.",
+      note: "Private",
     },
     {
       title: "SGP Audit & SVA Prototype",
       description:
         "Prototype extension exploring migration eligibility checks and SVA auditing flows across SGP environments.",
       stack: ["React", "TypeScript", "Vite", "Chrome Extension"],
-      href: "https://github.com/Vituali/Projeto-auditoria-migracao",
+      note: "Private",
     },
     {
       title: "AIClip",
@@ -485,8 +546,11 @@ const pt: Dictionary = {
     nav: { projects: "Projetos", approach: "Abordagem", about: "Sobre", skills: "Competências", contact: "Contato", github: "GitHub" },
     homeAria: "Página inicial da Moonflare Development",
     heroEyebrow: "Moonflare Development",
+    heroLine1: "Engenharia de sistemas.",
+    heroLine2: "Automatizando a complexidade.",
     heroIntro:
       "Sou Victor Henrique, Analista de Soluções de TI e estudante de Engenharia Mecatrônica em Teresópolis (RJ). Projeto e desenvolvo software, integrações e automações que conectam necessidades operacionais a sistemas confiáveis.",
+    scrollCue: "Role para explorar os sistemas",
     ctaProjects: "Ver projetos",
     ctaAbout: "Sobre mim",
     focusTitle: "Foco",
@@ -502,8 +566,23 @@ const pt: Dictionary = {
     featuredTitle: "Projetos em destaque",
     featuredIntro:
       "Estudos de caso de engenharia baseados em trabalhos verificados. Projetos privados são descritos em alto nível, sem detalhes confidenciais; métricas aparecem apenas quando há evidência pública.",
-    readCaseStudy: "Ler estudo de caso →",
+    readCaseStudy: "Ler estudo de caso",
     source: "Código-fonte",
+    workstationEyebrow: "Ambiente 3D Interativo · SkinnedMesh + Pronto para GLB/GLTF",
+    workstationTitle: "Sistemas em movimento",
+    workstationIntro:
+      "Estação de trabalho Three.js em tempo real com personagem SkinnedMesh articulado por ossos e pesos de vértice, teclas mecânicas sincronizadas, iluminação Moonflare (#E05A66) e suporte via GLTFLoader para modelos GLB/GLTF externos.",
+    workstationSceneLabel: "ESTAÇÃO 3D SKINNEDMESH",
+    workstationStatusSkinned: "STATUS: RIG SKINNEDMESH PROCEDURAL (ATIVO)",
+    workstationStatusGlb: "STATUS: RIG GLB EXTERNO ATIVO (AnimationMixer)",
+    workstationMountHint: "MOUNT: /models/developer-workstation.glb · SkinnedMesh + AnimationMixer",
+    workstationCamWide: "Estúdio Amplo",
+    workstationCamShoulder: "Sobre o Ombro",
+    workstationCamKeys: "Teclado Mecânico",
+    workstationFallbackTitle: "Estação 3D Indisponível",
+    workstationFallbackDesc: "WebGL está desativado ou não é suportado neste navegador. O portfólio continua totalmente acessível.",
+    workstationReducedMotion: "Movimento reduzido ativo — quadro estático da estação renderizado.",
+    stagePrefix: "ETAPA",
     approachEyebrow: "Como trabalho",
     approachTitle: "Abordagem de engenharia",
     approachIntro:
@@ -537,20 +616,24 @@ const pt: Dictionary = {
       "Agrupadas por área e separadas entre experiência prática e temas em desenvolvimento. Evito classificar competências com notas numéricas.",
     practical: "Experiência prática",
     developing: "Em desenvolvimento",
-    archiveEyebrow: "Mais trabalhos",
+    archiveEyebrow: "Mais trabalhos · Arquivo de projetos",
     archiveTitle: "Arquivo de projetos",
+    archiveSubtitle: "Repositórios públicos e protótipos",
     archiveIntro:
       "Trabalhos públicos e protótipos adicionais. Incluídos para completude; o nível de detalhe varia conforme a maturidade do repositório e as evidências disponíveis.",
     repository: "Repositório →",
     contactEyebrow: "Contato",
     contactTitle: "Fale comigo",
+    contactHeadline: "Tem um sistema complexo em mente?",
+    contactSubheadline: "Vamos transformar complexidade em algo que funciona.",
     contactIntro: "Aberto a conversas de engenharia e oportunidades internacionais. Prefiro canais diretos e verificados.",
     contactGithubDesc: "Repositórios, código e trabalhos públicos.",
     contactLinkedinDesc: "Perfil profissional e mensagens.",
     contactEmailTitle: "E-mail",
-    contactEmailDesc: "Um endereço de e-mail público não consta nas fontes verificadas; entre em contato pelo LinkedIn ou GitHub.",
-    availableOnRequest: "Disponível mediante contato",
+    contactEmailDesc: "Contato direto e conversas sobre projetos.",
+    availableOnRequest: "contato@moonflare.com.br",
     footerBuiltBy: "Desenvolvido por Victor Henrique.",
+    footerTop: "TOPO ↑",
     backToProjects: "← Voltar aos projetos",
     evidenceNote: "Nota sobre evidências:",
     context: "Contexto",
@@ -575,57 +658,76 @@ const pt: Dictionary = {
       slug: "nexus",
       title: "Nexus — Plataforma Integrada de Operações de Telecom",
       summary:
-        "Plataforma privada e multi-serviços para operações de telecom, combinando fluxos de CRM, gestão do conhecimento, visibilidade de rede e automação operacional.",
+        "Monorepo privado para operações de telecom integrando CRM em Next.js 16, bot Python de telemetria de rede, extensão Chrome MV3 para automação de fluxos e contratos JSON versionados — com deploy automatizado via GitHub Actions self-hosted.",
       statusLabel: "Profissional",
       visibilityLabel: "Privado",
       featured: true,
       domains: ["Software", "Arquitetura de Sistemas", "Infraestrutura", "Automação"],
-      stack: ["Next.js", "React", "TypeScript", "Python", "PostgreSQL", "Drizzle ORM", "Docker", "GitHub Actions", "Zod"],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "PostgreSQL 16",
+        "Drizzle ORM",
+        "Python 3.11",
+        "Extensão Chrome (MV3)",
+        "Zod",
+        "Docker Compose",
+        "Caddy",
+        "GitHub Actions",
+        "Sentry",
+      ],
       context:
-        "Trabalho interno ativo na ATI Internet. O Nexus é descrito aqui em alto nível com base no perfil público e na documentação de repositório verificada; o código-fonte e detalhes operacionais são privados.",
+        "Plataforma interna ativa na ATI Internet criada para substituir um fluxo comercial legado baseado em AppSheet por um hub operacional unificado que conecta gestão de leads, inventário de rede (OLT/PON), analytics de market share por bairro e rotinas de campo — mantendo dados pessoais de clientes estritamente locais.",
       problem:
-        "As operações de telecom envolviam fluxos fragmentados entre atendimento, gestão comercial, dados de rede e documentação interna, gerando esforço manual e visibilidade operacional inconsistente.",
+        "A operação legada dependia de cópia manual entre CRM comercial e sistema de provisionamento (SGP), sem trilha de auditoria, com visibilidade fragmentada da qualidade de rede e relatórios manuais lentos e propensos a erro em planilhas isoladas.",
       constraints: [
-        "Necessidade de integrar-se a sistemas e processos operacionais existentes, em vez de substituí-los de uma só vez.",
-        "O tratamento de dados operacionais exige cuidado: os fluxos devem evitar expor informações pessoais ou sensíveis de clientes.",
-        "Implantações e mudanças precisam ser confiáveis em um ambiente de produção real.",
+        "Conformidade LGPD: apenas contagens agregadas por bairro e métricas ópticas podem cruzar fronteiras entre serviços; zero PII de clientes em payloads inter-serviços.",
+        "VPS de produção single-node sem Kubernetes nem banco gerenciado: serviços stateful co-localizados exigindo limites em memória e trade-offs de escala documentados.",
+        "Sistemas legados de provisionamento e administração não podem ser modificados diretamente — integrações precisam ser somente leitura ou via interfaces controladas.",
+        "O bot de telemetria precisa permanecer estável enquanto o CRM web evolui rapidamente, exigindo disciplina contract-first para mudanças entre serviços.",
       ],
       architecture: [
-        "CRM web construído com Next.js e React para fluxos operacionais, comerciais e de métricas.",
-        "Serviços em Python (incluindo o bot Fibrinha) para automação, coleta de dados e integrações.",
-        "PostgreSQL como banco de dados principal, com acesso orientado a esquema.",
-        "Contratos versionados entre serviços (esquemas/amostras JSON) para formalizar fronteiras de comunicação.",
-        "Implantação baseada em Docker, com automação de CI/CD e runners auto-hospedados para entrega em produção.",
-        "Componentes de extensão para Chrome para conectar fluxos do navegador a sistemas internos quando apropriado.",
+        "Monorepo em 6 frentes: CRM web, bot Python e coletores, extensão Chrome MV3, contratos JSON versionados, infraestrutura Docker/Caddy e documentação viva.",
+        "Implantação em VPS single-node com Docker Compose atrás de proxy reverso Caddy com allowlist de rede e TLS.",
+        "Amostras de contratos JSON versionados validadas tanto pelo produtor (bot) quanto pelo consumidor (CRM), com mudanças incompatíveis isoladas em rotas versionadas.",
+        "Serviço coletor em Python coleta telemetria de rede/óptica via HTTP autenticado, calcula agregados por bairro e métricas OLT/PON e envia payloads sanitizados para endpoints de ingestão protegidos por token.",
+        "Extensão Chrome MV3 puramente client-side consulta registros estruturados via tokens Bearer revogáveis por usuário e auxilia o preenchimento no SGP em overlay Shadow DOM com revisão do operador.",
+        "RBAC em dupla camada combinando redirecionamentos no middleware Edge para UX com autorização real no servidor Node baseada em permissões no banco e escopo por usuário.",
       ],
       decisions: [
-        "Adoção de uma abordagem contract-first na comunicação entre serviços para reduzir divergências de integração.",
-        "Separação de responsabilidades entre módulos web, bot, extensão e infraestrutura em um monorepo.",
-        "Uso de controle de acesso por papéis e gates de documentação para apoiar governança e manutenibilidade.",
-        "Priorização de telemetria operacional agregada em vez de dados pessoais nas integrações.",
+        "Disciplina contract-first: toda alteração de payload entre serviços começa nos contratos compartilhados e nos testes do consumidor antes do deploy do produtor.",
+        "Arquitetura híbrida em Next.js (shell estático com busca dinâmica de dados) para preservar sessões via cookie httpOnly e RBAC com middleware.",
+        "Escrita atômica para estado crítico do bot e Drizzle ORM combinado com migrações de bootstrap idempotentes adequadas a produção single-node.",
+        "Substituição de scraping frágil no DOM do CRM por tokens de API revogáveis por usuário na extensão, eliminando problemas de CORS e sobrevivendo a mudanças de interface.",
+        "Pipeline automatizado via runner self-hosted do GitHub Actions no servidor de produção (push em main → build → health checks), eliminando deploys manuais por SSH.",
       ],
       implementation: [
-        "Implementação de módulos para fluxos comerciais, visões de métricas/mercado, visibilidade de inventário CS/NOC, acompanhamento de tarefas e base de conhecimento integrada.",
-        "Construção de fluxos de automação e ingestão que enviam dados estruturados e agregados à plataforma.",
-        "Estabelecimento de verificações em CI, fluxos de implantação e práticas de documentação operacional.",
+        "Módulos do CRM cobrindo Comercial (leads, deduplicação e linha do tempo de auditoria), Métricas (funil e market share por bairro), CS/NOC (espelho OLT/PON e potência óptica RX), fila diária de Auditoria OS com proteção anti-replay, Tarefas em Kanban e Wiki headless com editor rico e rollback.",
+        "Bot operacional em Python com comandos slash no Discord, coletores agendados e módulos puros de cálculo desacoplados do Discord para facilitar testes determinísticos.",
+        "Extensão Chrome MV3 com React 19, Vite/CRXJS, UI em Shadow DOM, mapeamento de campos orientado por configuração com resolução dinâmica de dependências, parser de endereço/CEP e gerador de candidatos de login PPPoE.",
+        "Observabilidade com Sentry com remoção de PII no servidor e na extensão, além de endpoint de health check monitorando banco de dados, containers e uso de disco.",
+        "Documentação como código sincronizando arquivos Markdown do repositório para a Wiki interna e exigindo atualização de docs em pull requests via CI.",
       ],
       challenges: [
-        "Evoluir a arquitetura enquanto a plataforma é utilizada ativamente nas operações.",
-        "Conectar sistemas legados e modernos sem interromper o trabalho diário.",
-        "Equilibrar velocidade de entrega com confiabilidade, controle de acesso e manutenibilidade.",
+        "Projetar agregados inter-serviços aderentes à LGPD (contagens por bairro e métricas ópticas OLT/PON) que gerem valor operacional sem trafegar nenhum dado pessoal.",
+        "Operar com confiabilidade em restrições single-node (rate-limiting em memória, sessões JWT com janela fixa, sem escala horizontal), mantendo um plano de evolução documentado.",
+        "Integrar com interfaces legadas baseadas apenas em HTML sem APIs oficiais, mitigado por seletores orientados a configuração, simulação robusta de eventos de UI e testes com fixtures.",
       ],
       outcomes: [
-        "Direção unificada de plataforma interna que reúne múltiplos domínios operacionais em um único sistema.",
-        "Práticas de engenharia documentadas (contratos, CI/CD, estrutura modular) que sustentam o desenvolvimento contínuo.",
-        "Métricas de negócio específicas não são divulgadas publicamente.",
+        "Plataforma interna unificada substituindo fluxos manuais AppSheet→SGP por gestão auditável de leads, sincronização assistida via extensão e painéis automatizados de telemetria.",
+        "Zero vazamento de PII entre fronteiras de serviço verificado por testes de contrato e gates de fixtures LGPD no CI.",
+        "Pipeline de deploy automatizado na branch principal com validação de saúde pós-implantação e procedimento de rollback documentado.",
+        "Métricas operacionais e de negócio específicas (percentuais de market share, contagens de caixas e indicadores ópticos) não são divulgadas publicamente.",
       ],
       lessons: [
-        "Contratos e fronteiras claras tornam sistemas operacionais distribuídos mais fáceis de evoluir.",
-        "A automação gera mais valor quando se encaixa nos fluxos humanos existentes, em vez de confrontá-los.",
-        "Documentação e governança fazem parte do sistema, não são um complemento posterior.",
+        "Desenvolvimento contract-first com amostras compartilhadas executadas como testes é a proteção mais eficaz contra drift entre serviços.",
+        "Produção single-node é viável e sustentável para sistemas internos quando projetada explicitamente (migrações idempotentes, escritas atômicas e limites documentados).",
+        "Usar extensão de navegador como camada de integração mediada pelo operador elimina atritos de CORS e residência de dados mantendo o controle humano.",
+        "Tratar documentação como código — sincronizada na wiki interna e validada em CI — preserva decisões arquiteturais ao longo do tempo.",
       ],
       evidenceNote:
-        "Resumo de alto nível apenas. Verificado por descrição pública de perfil e documentação de repositório; detalhes operacionais confidenciais foram omitidos.",
+        "Resumo técnico de alto nível apenas; detalhes operacionais confidenciais, código-fonte, identificadores internos de infraestrutura e métricas quantitativas de negócio foram omitidos.",
     },
     {
       slug: "ati-v2",
@@ -780,15 +882,14 @@ const pt: Dictionary = {
       description:
         "Extensão de navegador para transferir e auxiliar o preenchimento estruturado de dados entre fluxos de CRM e SGP, com revisão do operador antes do envio.",
       stack: ["TypeScript", "React", "Vite", "Extensão Chrome"],
-      href: "https://github.com/Vituali/Projeto-Comercial",
-      note: "Repositório público; detalhes de uso operacional não são quantificados publicamente.",
+      note: "Privado",
     },
     {
       title: "Protótipo de Auditoria SGP & SVA",
       description:
         "Extensão protótipo que explora verificações de elegibilidade para migração e fluxos de auditoria de SVA em ambientes SGP.",
       stack: ["React", "TypeScript", "Vite", "Extensão Chrome"],
-      href: "https://github.com/Vituali/Projeto-auditoria-migracao",
+      note: "Privado",
     },
     {
       title: "AIClip",

@@ -1,13 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import { site } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionaries";
 import { absoluteUrl, alternatePaths } from "@/lib/i18n";
 import { JsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
 
-const sans = IBM_Plex_Sans({ variable: "--font-sans", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
-const mono = IBM_Plex_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
+const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
+const body = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
+const mono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"], weight: ["400", "500"] });
 
 const dict = getDictionary("en");
 const alts = alternatePaths("/");
@@ -37,14 +38,14 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },
 };
 
-export const viewport: Viewport = { themeColor: "#0A0A0C", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#09090B", colorScheme: "dark" };
 
 export default function EnLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
-      <body className="bg-bg text-text antialiased">
+    <html lang="en" className={`dark ${display.variable} ${body.variable} ${mono.variable}`}>
+      <body className="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-moonflare-red selection:text-on-moonflare">
         <JsonLd data={[personSchema(), websiteSchema("en")]} />
-        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-surface focus:px-4 focus:py-2 focus:text-text">
+        <a href="#content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-dark-surface-card focus:border focus:border-moonflare-red focus:px-4 focus:py-2 focus:text-dark-on-surface">
           {dict.ui.skipToContent}
         </a>
         {children}

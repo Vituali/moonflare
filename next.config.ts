@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // Configure assetPrefix for chess subdomain
+  assetPrefix: undefined,
 };
 
 export default nextConfig;

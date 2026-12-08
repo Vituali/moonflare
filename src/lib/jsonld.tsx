@@ -22,6 +22,7 @@ export function personSchema() {
     jobTitle: "IT Solutions Analyst",
     worksFor: { "@type": "Organization", name: "ATI Internet" },
     url: absoluteUrl("/"),
+    email: `mailto:${site.email}`,
     sameAs: [site.github, site.linkedin],
     address: { "@type": "PostalAddress", addressLocality: "Teresópolis", addressRegion: "RJ", addressCountry: "BR" },
     knowsAbout: ["Software Engineering", "Systems Architecture", "Networking", "Infrastructure", "Automation", "Mechatronics"],

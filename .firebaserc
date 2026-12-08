@@ -1,5 +1,18 @@
 {
   "projects": {
     "default": "moonflare-portifolio"
-  }
+  },
+  "targets": {
+    "moonflare-portifolio": {
+      "hosting": {
+        "chess-moonflare": [
+          "chess-moonflare"
+        ],
+        "moonflare": [
+          "moonflare-portifolio"
+        ]
+      }
+    }
+  },
+  "etags": {}
 }
