@@ -611,11 +611,11 @@ const en: Dictionary = {
             {
               value: "200–250/day",
               label: "average migration pace",
-              note: "up to 5 at once, limited by SGP",
+              note: "sustainable operating pace",
             },
             {
               value: "4 → 2 people",
-              label: "planned team → operation",
+              label: "planned team → actual operation",
               note: "dev/migrator + Finance support",
             },
           ],
@@ -721,6 +721,7 @@ const en: Dictionary = {
                 "Simulation mode blocks every write.",
                 "400 ms delay before each Fiberhome OLT write, based on field behavior.",
                 "Automatic per-client backup before every change; per-tab state cleared when the tab closes.",
+                "Safe reprocessing: idempotent operations avoid duplicating effects when a step is retried.",
                 "Operator reviews and confirms critical steps, in alignment with Finance.",
               ],
             },
@@ -805,7 +806,7 @@ const en: Dictionary = {
   ],
   archive: [
     {
-      title: "CRM–SGP (Projeto Comercial)",
+      title: "CRM–SGP (Commercial Project)",
       description:
         "Browser extension to transfer and assist structured data entry between CRM and SGP workflows, with operator review before submission.",
       stack: ["TypeScript", "React", "Vite", "Chrome Extension"],
@@ -942,7 +943,7 @@ const pt: Dictionary = {
     aboutIntro: "Engenharia aplicada onde sistemas, operação e negócio se encontram.",
     aboutParagraphs: [
       "Sou estudante de Engenharia Mecatrônica e atuo como Analista de Soluções de TI na ATI Internet, em Teresópolis (RJ). Minha trajetória começou no suporte técnico e em operações de rede em telecom e evoluiu para o desenho e a construção de sistemas internos, integrações e automações voltados para problemas operacionais reais.",
-      "Essa base orienta como eu trabalho: antes de escrever código, busco entender o processo, as restrições do ambiente, os pontos de falha e o impacto no negócio. Tenho interesse contínuo em criação de sistemas, tecnologia aplicada a business e integração prática de IA a rotinas operacionais.",
+      "Essa base orienta como eu trabalho: antes de escrever código, busco entender o processo, as restrições do ambiente, os pontos de falha e o impacto no negócio. Tenho interesse contínuo em criação de sistemas, tecnologia aplicada a negócios e integração prática de IA a rotinas operacionais.",
       "O Moonflare existe como um registro organizado desse trabalho — cada projeto documenta o problema enfrentado, as decisões de arquitetura, os resultados verificáveis e as lições aprendidas ao longo da construção.",
     ],
     verifiedBackground: "Formação e atuação verificadas",
@@ -1286,7 +1287,7 @@ const pt: Dictionary = {
             {
               value: "200–250/dia",
               label: "ritmo médio de migrações",
-              note: "até 5 simultâneas, limite do SGP",
+              note: "ritmo operacional sustentável",
             },
             {
               value: "4 → 2 pessoas",
@@ -1396,6 +1397,7 @@ const pt: Dictionary = {
                 "Modo simulação bloqueia todas as escritas.",
                 "Atraso de 400 ms antes de cada escrita em OLT Fiberhome, definido a partir do comportamento em campo.",
                 "Backup automático por cliente antes de cada alteração; estado por aba limpo ao fechar a aba.",
+                "Reprocessamento seguro: operações idempotentes evitam duplicar efeitos ao repetir uma etapa.",
                 "Operador revisa e confirma etapas críticas, em alinhamento com o Financeiro.",
               ],
             },

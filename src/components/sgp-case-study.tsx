@@ -177,7 +177,7 @@ export function SgpCaseStudy({
 
           {/* 1. Lean hero */}
           <header className="mt-10 md:mt-14">
-            <p className="font-mono text-[11px] uppercase leading-5 tracking-[0.1em] sm:text-xs sm:tracking-[0.12em]">
+            <p className="font-mono text-xs uppercase leading-5 tracking-[0.1em] sm:tracking-[0.12em]">
               <span className="text-moonflare-red-bright">{project.statusLabel}</span>
               <span aria-hidden="true" className="mx-2 hidden text-dark-outline sm:inline">
                 ·
@@ -240,21 +240,21 @@ export function SgpCaseStudy({
               eyebrow={caseStudy.metrics.eyebrow}
               title={caseStudy.metrics.title}
             />
-            <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-10">
+            <dl className="mt-8 grid grid-cols-1 gap-3.5 sm:grid-cols-2 sm:gap-4 md:mt-10">
               {caseStudy.metrics.items.map((metric) => (
                 <div
                   key={`${metric.value}-${metric.label}`}
-                  className="flex min-h-[190px] flex-col justify-between gap-6 rounded-2xl border border-dark-outline-variant/70 bg-dark-surface-card/70 p-6 sm:p-7"
+                  className="flex min-w-0 flex-col rounded-2xl border border-dark-outline-variant/70 bg-dark-surface-card/70 p-5 sm:p-6 lg:p-7"
                 >
-                  <div className="flex flex-col gap-1">
-                    <dt className="order-2 font-body text-base font-medium leading-6 text-dark-on-surface">
+                  <div className="flex flex-col gap-1.5">
+                    <dt className="order-2 font-body text-base font-semibold leading-6 text-dark-on-surface">
                       {metric.label}
                     </dt>
-                    <dd className="order-1 font-display text-4xl font-semibold leading-[1.05] tracking-[-0.03em] text-dark-on-surface sm:text-3xl md:text-4xl lg:text-[2.75rem]">
+                    <dd className="order-1 font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.03em] text-dark-on-surface sm:text-3xl md:text-4xl lg:text-[2.75rem]">
                       {metric.value}
                     </dd>
                   </div>
-                  <dd className="font-body text-sm leading-6 text-dark-on-surface-variant">
+                  <dd className="mt-3.5 border-t border-dark-outline-variant/50 pt-3.5 font-body text-sm leading-5 text-dark-on-surface-variant">
                     {metric.note}
                   </dd>
                 </div>
@@ -317,7 +317,7 @@ export function SgpCaseStudy({
                       key={step}
                       className="relative z-10 flex items-center gap-4 lg:flex-col lg:gap-3 lg:text-center"
                     >
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-moonflare-red/40 bg-dark-surface font-mono text-[11px] tracking-[0.04em] text-moonflare-red-bright">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-moonflare-red/40 bg-dark-surface font-mono text-xs tracking-[0.04em] text-moonflare-red-bright">
                         {String(index + 1).padStart(2, "0")}
                       </span>
                       <span className="font-body text-sm font-medium leading-5 text-dark-on-surface">
@@ -542,7 +542,7 @@ export function SgpCaseStudy({
                     className="inline-flex w-full max-w-md items-center justify-between gap-4 rounded-md border border-dark-outline-variant px-4 py-2.5 text-left transition-colors hover:border-moonflare-red/60 sm:w-auto"
                   >
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-dark-on-surface-variant">
+                      <span className="font-mono text-xs uppercase tracking-[0.1em] text-dark-on-surface-variant">
                         {ui.nextProject}
                       </span>
                       <span className="font-body text-sm font-medium leading-5 text-dark-on-surface">

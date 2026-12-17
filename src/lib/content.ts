@@ -366,7 +366,7 @@ export const projects: Project[] = [
 
 export const archive: { title: string; description: string; stack: string[]; href?: string; note?: string }[] = [
   {
-    title: "CRM–SGP (Projeto Comercial)",
+    title: "CRM–SGP (Commercial Project)",
     description:
       "Browser extension to transfer and assist structured data entry between CRM and SGP workflows, with operator review before submission.",
     stack: ["TypeScript", "React", "Vite", "Chrome Extension"],

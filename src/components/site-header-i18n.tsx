@@ -21,6 +21,10 @@ export function SiteHeaderI18n({
   const home = homePath(locale);
   const targetLocale: Locale = locale === "en" ? "pt" : "en";
   const switchedHref = switchLocalePath(currentPath, targetLocale);
+  const primaryNavLabel = locale === "pt" ? "Navegação principal" : "Primary";
+  const mobileNavLabel = locale === "pt" ? "Navegação móvel" : "Mobile navigation";
+  const toggleMenuLabel =
+    locale === "pt" ? "Abrir ou fechar menu de navegação" : "Toggle navigation menu";
 
   const navItems = [
     { href: `${home}#projects`, label: dict.ui.nav.projects },
@@ -51,7 +55,7 @@ export function SiteHeaderI18n({
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8">
+        <nav aria-label={primaryNavLabel} className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -87,7 +91,7 @@ export function SiteHeaderI18n({
 
           <button
             type="button"
-            aria-label="Toggle navigation menu"
+            aria-label={toggleMenuLabel}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((prev) => !prev)}
             className="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-dark-outline-variant bg-dark-surface-card text-dark-on-surface hover:border-moonflare-red transition-colors"
@@ -105,7 +109,7 @@ export function SiteHeaderI18n({
 
       {menuOpen && (
         <nav
-          aria-label="Mobile navigation"
+          aria-label={mobileNavLabel}
           className="md:hidden border-t border-dark-outline-variant bg-dark-surface px-6 py-4 flex flex-col gap-3"
         >
           {navItems.map((item) => (
