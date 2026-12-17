@@ -3,7 +3,7 @@ import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "../globals.css";
 import { site } from "@/lib/content";
 import { getDictionary } from "@/lib/dictionaries";
-import { absoluteUrl, alternatePaths } from "@/lib/i18n";
+import { absoluteUrl, alternatePaths, ogImagePath } from "@/lib/i18n";
 import { JsonLd, personSchema, websiteSchema } from "@/lib/jsonld";
 
 const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: ["400", "500", "600", "700"] });
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   description: dict.meta.homeDescription,
   alternates: {
     canonical: absoluteUrl(alts["pt-BR"]),
-    languages: { en: absoluteUrl(alts.en), "pt-BR": absoluteUrl(alts["pt-BR"]), "x-default": absoluteUrl(alts["x-default"]) },
+    languages: { "pt-BR": absoluteUrl(alts["pt-BR"]), en: absoluteUrl(alts.en), "x-default": absoluteUrl(alts["x-default"]) },
   },
   openGraph: {
     type: "website",
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "pt_BR",
     alternateLocale: ["en_US"],
-    images: [{ url: absoluteUrl("/og.svg"), width: 1200, height: 630, alt: "Moonflare Development" }],
+    images: [{ url: absoluteUrl(ogImagePath("pt")), width: 1200, height: 630, alt: "Moonflare Development" }],
   },
-  twitter: { card: "summary_large_image", title: dict.meta.homeTitle, description: dict.meta.homeDescription, images: [absoluteUrl("/og.svg")] },
+  twitter: { card: "summary_large_image", title: dict.meta.homeTitle, description: dict.meta.homeDescription, images: [absoluteUrl(ogImagePath("pt"))] },
   manifest: "/manifest.webmanifest",
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
   icons: { icon: "/icon.svg", shortcut: "/icon.svg", apple: "/icon.svg" },

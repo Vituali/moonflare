@@ -19,6 +19,28 @@
             }
           ]
         }
+      ],
+      "redirects": [
+        {
+          "source": "/pt",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/pt/",
+          "destination": "/",
+          "type": 301
+        },
+        {
+          "source": "/pt/projects/:slug",
+          "destination": "/projects/:slug/",
+          "type": 301
+        },
+        {
+          "source": "/pt/projects/:slug/",
+          "destination": "/projects/:slug/",
+          "type": 301
+        }
       ]
     },
     {

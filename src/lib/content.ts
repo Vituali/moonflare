@@ -35,12 +35,12 @@ export type Project = {
 export const site = {
   name: "Moonflare Development",
   domain: "https://moonflare.com.br",
-  tagline: "Engineering systems. Automating complexity.",
+  tagline: "Projetos e soluções em sistemas, automação e integração.",
   description:
-    "Victor Henrique builds software, integrations, and automation across telecom operations, web platforms, and engineering workflows.",
+    "Um registro organizado dos projetos, estudos de caso e soluções que Victor Henrique constrói em sistemas, automação, integração e tecnologia aplicada a negócio.",
   author: "Victor Henrique",
-  role: "IT Solutions Analyst · Mechatronics Engineering student",
-  location: "Teresópolis, RJ, Brazil",
+  role: "Analista de Soluções de TI · Estudante de Engenharia Mecatrônica",
+  location: "Teresópolis, RJ, Brasil",
   github: "https://github.com/Vituali",
   linkedin: "https://linkedin.com/in/victorhen",
   email: "contato@moonflare.com.br",

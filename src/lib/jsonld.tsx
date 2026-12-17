@@ -44,9 +44,12 @@ export function profilePageSchema(locale: Locale, description: string) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    name: locale === "en" ? "Victor Henrique — Engineering Portfolio" : "Victor Henrique — Portfólio de Engenharia",
+    name:
+      locale === "pt"
+        ? "Moonflare — Projetos e soluções em sistemas, automação e integração"
+        : "Moonflare — Projects and solutions in systems, automation, and integration",
     url: absoluteUrl(homePath(locale)),
-    inLanguage: locale === "en" ? "en" : "pt-BR",
+    inLanguage: locale === "pt" ? "pt-BR" : "en",
     mainEntity: { "@type": "Person", name: "Victor Henrique", url: absoluteUrl(homePath(locale)) },
     description,
   };

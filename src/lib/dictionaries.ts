@@ -2,6 +2,67 @@ import type { Locale } from "./i18n";
 
 export type ProjectStatus = "Professional" | "Academic" | "Open source" | "Private";
 
+export type ProjectCaseStudy = {
+  metrics: {
+    eyebrow: string;
+    title: string;
+    items: { value: string; label: string; note: string }[];
+  };
+  comparison: {
+    eyebrow: string;
+    title: string;
+    beforeLabel: string;
+    beforeSubtitle: string;
+    afterLabel: string;
+    afterSubtitle: string;
+    beforeTime: string;
+    afterTime: string;
+    timeUnit: string;
+    beforeItems: string[];
+    afterItems: string[];
+  };
+  flow: {
+    eyebrow: string;
+    title: string;
+    steps: string[];
+    note: string;
+  };
+  architecture: {
+    eyebrow: string;
+    title: string;
+    source: { title: string; subtitle: string };
+    bridge: { title: string; subtitle: string };
+    target: { title: string; subtitle: string };
+    layersLabel: string;
+    layers: string[];
+    caption: string;
+  };
+  timeline: {
+    eyebrow: string;
+    title: string;
+    items: { date: string; label: string }[];
+    footnote: string;
+  };
+  details: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    sections: {
+      title: string;
+      bullets?: string[];
+      glossary?: { term: string; definition: string }[];
+    }[];
+    tooling: string;
+  };
+  closing: {
+    statement: string;
+    ctaTitle: string;
+    ctaText: string;
+    evidenceLabel: string;
+    evidenceText: string;
+  };
+};
+
 export type Project = {
   slug: string;
   title: string;
@@ -32,6 +93,7 @@ export type Project = {
   glossary?: { term: string; definition: string }[];
   tooling?: string[];
   evidenceNote?: string;
+  caseStudy?: ProjectCaseStudy;
 };
 
 export type Dictionary = {
@@ -141,9 +203,9 @@ export type Dictionary = {
 
 const en: Dictionary = {
   meta: {
-    homeTitle: "Moonflare Development — Engineering systems. Automating complexity.",
+    homeTitle: "Moonflare — Projects and solutions in systems, automation, and integration",
     homeDescription:
-      "Victor Henrique builds software, integrations, and automation across telecom operations, web platforms, and engineering workflows.",
+      "An organized record of projects, case studies, and solutions built by Victor Henrique across systems, automation, integration, and business-oriented technology.",
     projectsTitleSuffix: "Moonflare Development",
   },
   ui: {
@@ -151,22 +213,22 @@ const en: Dictionary = {
     nav: { projects: "Projects", approach: "Approach", about: "About", skills: "Skills", contact: "Contact", github: "GitHub" },
     homeAria: "Moonflare Development home",
     heroEyebrow: "Moonflare Development",
-    heroLine1: "Engineering systems.",
-    heroLine2: "Automating complexity.",
+    heroLine1: "Systems, automation,",
+    heroLine2: "and integration in practice.",
     heroIntro:
-      "I’m Victor Henrique, an IT Solutions Analyst and Mechatronics Engineering student based in Teresópolis, Brazil. I design and build software, integrations, and automation that connect operational needs with reliable systems.",
-    scrollCue: "Scroll to explore systems",
+      "An organized record of what I build to solve real operational and business problems. I’m Victor Henrique, an IT Solutions Analyst and Mechatronics Engineering student — here I document projects, case studies, architecture, and lessons learned.",
+    scrollCue: "Scroll to explore projects",
     ctaProjects: "View projects",
-    ctaAbout: "About me",
+    ctaAbout: "About",
     focusTitle: "Focus",
     focusItems: [
-      "Software engineering & systems architecture",
-      "Workflow automation & browser tooling",
-      "Telecom operations & network-aware systems",
-      "Industrial supervision & mechatronics foundations",
+      "Projects and case studies for operations and business",
+      "Systems engineering and software architecture",
+      "Process automation and systems integration",
+      "Applied AI in real operational workflows",
     ],
     role: "IT Solutions Analyst · Mechatronics Engineering student",
-    focusNote: "Working across software, infrastructure, and real operational environments.",
+    focusNote: "Connecting engineering, operations, and business through documented solutions.",
     selectedWork: "Selected work",
     featuredTitle: "Featured projects",
     featuredIntro:
@@ -202,18 +264,18 @@ const en: Dictionary = {
     ],
     aboutEyebrow: "Background",
     aboutTitle: "About",
-    aboutIntro: "Multidisciplinary by practice: I work where software, infrastructure, and operations meet.",
+    aboutIntro: "Applied engineering where systems, operations, and business meet.",
     aboutParagraphs: [
-      "I’m a Mechatronics Engineering student and IT Solutions Analyst at ATI Internet (Teresópolis, Brazil). My path started in telecom technical support and network operations and grew into building internal platforms, integrations, and automation for real operational needs.",
-      "That background shapes how I engineer: I value understanding the environment, constraints, and failure modes before proposing solutions. I’m comfortable moving between application code, data, infrastructure, and the realities of existing systems and teams.",
-      "I’m interested in international opportunities, particularly in the Netherlands and Europe, where I can contribute as an engineer who bridges software, systems thinking, and operational reliability.",
+      "I’m a Mechatronics Engineering student working as an IT Solutions Analyst at ATI Internet in Teresópolis, Brazil. My background started in telecom technical support and network operations and grew into designing and building internal systems, integrations, and automation for real operational needs.",
+      "That foundation shapes how I work: before writing code, I focus on understanding the process, environmental constraints, failure modes, and business impact. I’m continuously focused on building systems, business-oriented technology, and integrating AI into real operational routines.",
+      "Moonflare serves as an organized record of that work — each project documents the problem, architectural decisions, verifiable outcomes, and lessons learned along the way.",
     ],
     verifiedBackground: "Verified background",
     facts: [
-      { label: "Current role", value: "IT Solutions Analyst, ATI Internet" },
+      { label: "Role", value: "IT Solutions Analyst, ATI Internet" },
       { label: "Education", value: "Mechatronics Engineering student" },
       { label: "Location", value: "Teresópolis, RJ, Brazil" },
-      { label: "Domains", value: "Software, systems architecture, networking, infrastructure, automation, mechatronics" },
+      { label: "Focus areas", value: "Systems, automation, integration, applied AI in operations, networking, mechatronics" },
     ],
     skillsEyebrow: "Capabilities",
     skillsTitle: "Skills by domain",
@@ -227,15 +289,15 @@ const en: Dictionary = {
     archiveIntro:
       "Additional public and prototype work. Included for completeness; depth varies by repository maturity and available evidence.",
     repository: "Repository →",
-    contactEyebrow: "Get in touch",
+    contactEyebrow: "Contact",
     contactTitle: "Contact",
-    contactHeadline: "Have a complex system in mind?",
-    contactSubheadline: "Let’s turn complexity into something that works.",
-    contactIntro: "Open to engineering conversations and international opportunities. I prefer direct, verified channels.",
+    contactHeadline: "Technical conversations and contact",
+    contactSubheadline: "Direct channels to follow my work or talk about systems, automation, and integration.",
+    contactIntro: "If you want to discuss a project, architecture, or technical detail, feel free to reach out through the channels below.",
     contactGithubDesc: "Repositories, code, and public work.",
-    contactLinkedinDesc: "Professional profile and messages.",
+    contactLinkedinDesc: "Professional profile and network.",
     contactEmailTitle: "Email",
-    contactEmailDesc: "Direct inquiries and engineering conversations.",
+    contactEmailDesc: "Direct messages about projects and technical topics.",
     availableOnRequest: "contato@moonflare.com.br",
     footerBuiltBy: "Built by Victor Henrique.",
     footerTop: "TOP ↑",
@@ -257,8 +319,8 @@ const en: Dictionary = {
     glossary: "Quick glossary",
     supportingTools: "Supporting tooling",
     nextProject: "Next project",
-    projectCtaTitle: "Want to talk about a similar problem?",
-    projectCtaText: "I'm open to engineering conversations and international opportunities.",
+    projectCtaTitle: "Want to dig deeper into this project?",
+    projectCtaText: "Feel free to get in touch to discuss the architecture, decisions, or lessons from this case study.",
     projectCtaContact: "Get in touch",
     stack: "Stack",
     notFoundCode: "404",
@@ -402,7 +464,7 @@ const en: Dictionary = {
       slug: "sgp-migration-automator",
       title: "SGP Migration Automator",
       summary:
-        "A Chrome extension that automated most of a real migration of about 12k clients from the old SGP (.35) to the new SGP (.53), a move driven by a CNPJ change, new technologies and a new system format. It preserved each client’s contractual, technical and financial integrity so billing stayed correct, while critical validations and decisions remained with a human operator in alignment with Finance. With the whole client base migrated, the project was retired after the migration ended.",
+        "Migration of about 12k clients from the old SGP (.35) to the new SGP (.53), driven by a CNPJ change, new technologies and a new system format. I built and operated a Chrome extension that automated the flow during the migration while keeping critical validations and decisions with the human operator, in alignment with Finance. With the whole client base migrated, the project was retired because the work was done.",
       statusLabel: "Completed · Retired after migration",
       visibilityLabel: "Public",
       featured: true,
@@ -535,6 +597,166 @@ const en: Dictionary = {
       ],
       evidenceNote:
         "Timeline, commit counts and operational averages verified from the public repository history and project documentation; client data and internal operational details omitted.",
+      caseStudy: {
+        metrics: {
+          eyebrow: "Impact in numbers",
+          title: "What changed in the operation",
+          items: [
+            { value: "~12k", label: "clients migrated", note: "the whole client base to SGP .53" },
+            {
+              value: "−60%",
+              label: "time per migration",
+              note: "operational estimate · 6–10 min → 2–4 min",
+            },
+            {
+              value: "200–250/day",
+              label: "average migration pace",
+              note: "up to 5 at once, limited by SGP",
+            },
+            {
+              value: "4 → 2 people",
+              label: "planned team → operation",
+              note: "dev/migrator + Finance support",
+            },
+          ],
+        },
+        comparison: {
+          eyebrow: "Before → After",
+          title: "From manual operation to the extension",
+          beforeLabel: "Before",
+          beforeSubtitle: "Manual flow",
+          afterLabel: "After",
+          afterSubtitle: "With the extension",
+          beforeTime: "6–10 min",
+          afterTime: "2–4 min",
+          timeUnit: "per client",
+          beforeItems: [
+            "Two open tabs, copying data between systems.",
+            "Around 16 sequential steps across multiple screens and validations.",
+            "High risk of error and rework.",
+            "Estimated team of 4 people.",
+          ],
+          afterItems: [
+            "Operator starts and follows the flow.",
+            "Defensive validations and human intervention on critical cases.",
+            "Up to 5 simultaneous migrations, limited by SGP capacity.",
+            "~1% errors/rework — operational estimate, not audited.",
+            "Operation with 2 people: dev/migrator + Finance support.",
+          ],
+        },
+        flow: {
+          eyebrow: "Flow",
+          title: "Seven stages, end to end",
+          steps: [
+            "Collect",
+            "Validate",
+            "Deactivate at source",
+            "Activate at destination",
+            "Provision ONU",
+            "Verify online",
+            "Finance",
+          ],
+          note: "Exceptions — offline client, plan or SVA divergence, client missing at destination, invoice already issued — stop the flow for a human decision.",
+        },
+        architecture: {
+          eyebrow: "Architecture",
+          title: "A bridge between the two SGPs",
+          source: { title: "Old SGP", subtitle: ".35 · source" },
+          bridge: { title: "Chrome extension", subtitle: "MV3 · operator-assisted" },
+          target: { title: "New SGP", subtitle: ".53 · destination" },
+          layersLabel: "Extension layers",
+          layers: [
+            "Operator sidebar",
+            "Service worker / global queue",
+            "Authenticated bridge",
+            "Defensive validations",
+            "Per-tab state",
+          ],
+          caption:
+            "The extension operates on the legacy SGP and OLT interfaces without modifying them; the global queue syncs tabs and keeps state under control. Built in production during the migration itself, alongside other IT demands.",
+        },
+        timeline: {
+          eyebrow: "Timeline",
+          title: "From first line to retirement",
+          items: [
+            { date: "14 Apr 2026", label: "Start — first commit" },
+            { date: "30 Apr 2026", label: "Functional 1.0, end to end" },
+            { date: "Jun 2026", label: "Modular refactor" },
+            { date: "26 Sep 2026", label: "Last code commit" },
+            { date: "05 Oct 2026", label: "Migration completed and project retired" },
+          ],
+          footnote:
+            "41 commits across 25 active days over ~6 months. Closure took longer for legal and administrative reasons.",
+        },
+        details: {
+          eyebrow: "Technical details",
+          title: "For anyone who wants to go deeper",
+          intro: "The essentials are above; here are the engineering decisions, exceptions and lessons.",
+          sections: [
+            {
+              title: "Key decisions",
+              bullets: [
+                "Dark-mode sidebar beside the operator’s workflow, with a visual highlight in auto mode.",
+                "Strict layering: pure TypeScript logic, hooks for state, components only render.",
+                "Global queue in the service worker to coordinate multiple tabs with synced status.",
+                "Authenticated bridge over custom events to work around CSP without unsafe injection.",
+                "Resilient Zod schemas with per-field fallbacks and an automatic per-client backup.",
+                "Domain modules for migration, comodato and services.",
+              ],
+            },
+            {
+              title: "Challenges and exceptions",
+              bullets: [
+                "Legacy DOM is fragile: selectors and timing must tolerate interface variations.",
+                "Partial failures — offline client, timeout or divergence — stop the flow without leaving records inconsistent between systems.",
+                "Real exceptions: business client, ownership transfer, client missing at destination, plan/SVA divergence and invoice already issued.",
+                "Fiberhome OLTs are timing-sensitive; writes need a deliberate delay.",
+                "The tool evolved in production while the migration was running and other IT demands competed for time.",
+              ],
+            },
+            {
+              title: "Operational safeguards",
+              bullets: [
+                "Cross-check of login and CPF before acting to avoid the wrong client or tab.",
+                "Simulation mode blocks every write.",
+                "400 ms delay before each Fiberhome OLT write, based on field behavior.",
+                "Automatic per-client backup before every change; per-tab state cleared when the tab closes.",
+                "Operator reviews and confirms critical steps, in alignment with Finance.",
+              ],
+            },
+            {
+              title: "Glossary",
+              glossary: [
+                { term: "OLT", definition: "Operator equipment that connects and manages fiber clients." },
+                { term: "ONU", definition: "Equipment at the client’s site that receives the fiber signal from the OLT." },
+                { term: "Deauth / provisioning", definition: "Removing the ONU from the source OLT and authorizing it on the destination OLT." },
+                { term: "SVA", definition: "Value-added service, such as extra packages attached to the client’s plan." },
+                { term: "CSP", definition: "Browser security policy that restricts which scripts may run on a page." },
+                { term: "Main world", definition: "The page’s own JavaScript context, reached through an authorized bridge." },
+                { term: "Shadow DOM", definition: "Isolated HTML/CSS layer where the extension UI renders without conflicting with the SGP page." },
+              ],
+            },
+            {
+              title: "Lessons learned",
+              bullets: [
+                "Defensive checks and explicit state are essential when automating systems you don’t control.",
+                "Good operator tooling augments human judgment instead of chasing fully unattended control.",
+                "Real-world pace depends as much on legal and administrative constraints as on code.",
+              ],
+            },
+          ],
+          tooling: "Supporting tools: Biome · Knip · Lucide",
+        },
+        closing: {
+          statement:
+            "Automation with human judgment: the extension took over the repetitive work and kept critical decisions with the people who know the operation.",
+          ctaTitle: "Want to discuss this case study?",
+          ctaText: "If you’d like to talk through the architecture, engineering decisions, or lessons from the migration, get in touch.",
+          evidenceLabel: "Evidence and estimates",
+          evidenceText:
+            "Timeline, commits and averages verified from the public repository and project documentation. −60% is an operational estimate based on the midpoints of 6–10 → 2–4 min; ~1% is an operational estimate, not audited. Client data and internal operational details omitted.",
+        },
+      },
     },
     {
       slug: "production-line-supervisor",
@@ -656,9 +878,9 @@ const en: Dictionary = {
 
 const pt: Dictionary = {
   meta: {
-    homeTitle: "Moonflare Development — Engenharia de sistemas. Automatizando a complexidade.",
+    homeTitle: "Moonflare — Projetos e soluções em sistemas, automação e integração",
     homeDescription:
-      "Victor Henrique desenvolve software, integrações e automações em operações de telecom, plataformas web e fluxos de engenharia.",
+      "Um registro organizado dos projetos, estudos de caso e soluções que Victor Henrique constrói em sistemas, automação, integração e tecnologia aplicada a negócio.",
     projectsTitleSuffix: "Moonflare Development",
   },
   ui: {
@@ -666,22 +888,22 @@ const pt: Dictionary = {
     nav: { projects: "Projetos", approach: "Abordagem", about: "Sobre", skills: "Competências", contact: "Contato", github: "GitHub" },
     homeAria: "Página inicial da Moonflare Development",
     heroEyebrow: "Moonflare Development",
-    heroLine1: "Engenharia de sistemas.",
-    heroLine2: "Automatizando a complexidade.",
+    heroLine1: "Sistemas, automação",
+    heroLine2: "e integração na prática.",
     heroIntro:
-      "Sou Victor Henrique, Analista de Soluções de TI e estudante de Engenharia Mecatrônica em Teresópolis (RJ). Projeto e desenvolvo software, integrações e automações que conectam necessidades operacionais a sistemas confiáveis.",
-    scrollCue: "Role para explorar os sistemas",
+      "Um registro organizado do que eu construo para resolver problemas reais de operação e negócio. Sou Victor Henrique, Analista de Soluções de TI e estudante de Engenharia Mecatrônica — aqui reúno projetos, estudos de caso, arquitetura e aprendizados.",
+    scrollCue: "Role para explorar os projetos",
     ctaProjects: "Ver projetos",
-    ctaAbout: "Sobre mim",
+    ctaAbout: "Sobre",
     focusTitle: "Foco",
     focusItems: [
-      "Engenharia de software e arquitetura de sistemas",
-      "Automação de fluxos e ferramentas para navegador",
-      "Operações de telecom e sistemas orientados à rede",
-      "Supervisão industrial e fundamentos de mecatrônica",
+      "Projetos e estudos de caso em operação e negócio",
+      "Engenharia de sistemas e arquitetura de software",
+      "Automação de processos e integração entre sistemas",
+      "IA aplicada a fluxos operacionais reais",
     ],
     role: "Analista de Soluções de TI · Estudante de Engenharia Mecatrônica",
-    focusNote: "Atuando na interseção entre software, infraestrutura e ambientes operacionais reais.",
+    focusNote: "Conectando engenharia, operação e negócio em soluções documentadas.",
     selectedWork: "Trabalhos selecionados",
     featuredTitle: "Projetos em destaque",
     featuredIntro:
@@ -717,18 +939,18 @@ const pt: Dictionary = {
     ],
     aboutEyebrow: "Trajetória",
     aboutTitle: "Sobre",
-    aboutIntro: "Multidisciplinar na prática: atuo onde software, infraestrutura e operações se encontram.",
+    aboutIntro: "Engenharia aplicada onde sistemas, operação e negócio se encontram.",
     aboutParagraphs: [
-      "Sou estudante de Engenharia Mecatrônica e Analista de Soluções de TI na ATI Internet (Teresópolis, RJ). Minha trajetória começou no suporte técnico e em operações de rede em telecom e evoluiu para a construção de plataformas internas, integrações e automações para necessidades operacionais reais.",
-      "Essa experiência molda minha forma de fazer engenharia: valorizo entender o ambiente, as restrições e os modos de falha antes de propor soluções. Tenho facilidade em transitar entre código de aplicação, dados, infraestrutura e a realidade de sistemas e equipes existentes.",
-      "Tenho interesse em oportunidades internacionais, especialmente nos Países Baixos e na Europa, onde possa contribuir como engenheiro que conecta software, pensamento sistêmico e confiabilidade operacional.",
+      "Sou estudante de Engenharia Mecatrônica e atuo como Analista de Soluções de TI na ATI Internet, em Teresópolis (RJ). Minha trajetória começou no suporte técnico e em operações de rede em telecom e evoluiu para o desenho e a construção de sistemas internos, integrações e automações voltados para problemas operacionais reais.",
+      "Essa base orienta como eu trabalho: antes de escrever código, busco entender o processo, as restrições do ambiente, os pontos de falha e o impacto no negócio. Tenho interesse contínuo em criação de sistemas, tecnologia aplicada a business e integração prática de IA a rotinas operacionais.",
+      "O Moonflare existe como um registro organizado desse trabalho — cada projeto documenta o problema enfrentado, as decisões de arquitetura, os resultados verificáveis e as lições aprendidas ao longo da construção.",
     ],
     verifiedBackground: "Formação e atuação verificadas",
     facts: [
-      { label: "Cargo atual", value: "Analista de Soluções de TI, ATI Internet" },
+      { label: "Atuação", value: "Analista de Soluções de TI, ATI Internet" },
       { label: "Formação", value: "Estudante de Engenharia Mecatrônica" },
       { label: "Localização", value: "Teresópolis, RJ, Brasil" },
-      { label: "Áreas", value: "Software, arquitetura de sistemas, redes, infraestrutura, automação, mecatrônica" },
+      { label: "Frentes", value: "Sistemas, automação, integração, IA aplicada à operação, redes e mecatrônica" },
     ],
     skillsEyebrow: "Capacidades",
     skillsTitle: "Competências por domínio",
@@ -743,14 +965,14 @@ const pt: Dictionary = {
       "Trabalhos públicos e protótipos adicionais. Incluídos para completude; o nível de detalhe varia conforme a maturidade do repositório e as evidências disponíveis.",
     repository: "Repositório →",
     contactEyebrow: "Contato",
-    contactTitle: "Fale comigo",
-    contactHeadline: "Tem um sistema complexo em mente?",
-    contactSubheadline: "Vamos transformar complexidade em algo que funciona.",
-    contactIntro: "Aberto a conversas de engenharia e oportunidades internacionais. Prefiro canais diretos e verificados.",
+    contactTitle: "Contato",
+    contactHeadline: "Conversas técnicas e contato",
+    contactSubheadline: "Canais diretos para acompanhar meu trabalho ou conversar sobre sistemas, automação e integração.",
+    contactIntro: "Se quiser trocar ideia sobre algum projeto, decisão técnica ou arquitetura, os canais abaixo estão disponíveis.",
     contactGithubDesc: "Repositórios, código e trabalhos públicos.",
-    contactLinkedinDesc: "Perfil profissional e mensagens.",
+    contactLinkedinDesc: "Perfil profissional e conexões.",
     contactEmailTitle: "E-mail",
-    contactEmailDesc: "Contato direto e conversas sobre projetos.",
+    contactEmailDesc: "Mensagens diretas sobre projetos e temas técnicos.",
     availableOnRequest: "contato@moonflare.com.br",
     footerBuiltBy: "Desenvolvido por Victor Henrique.",
     footerTop: "TOPO ↑",
@@ -772,8 +994,8 @@ const pt: Dictionary = {
     glossary: "Glossário rápido",
     supportingTools: "Ferramentas de apoio",
     nextProject: "Próximo projeto",
-    projectCtaTitle: "Quer conversar sobre um problema parecido?",
-    projectCtaText: "Estou aberto a conversas de engenharia e oportunidades internacionais.",
+    projectCtaTitle: "Quer saber mais sobre este projeto?",
+    projectCtaText: "Fique à vontade para entrar em contato e conversar sobre a arquitetura, decisões ou aprendizados deste estudo de caso.",
     projectCtaContact: "Entrar em contato",
     stack: "Tecnologias",
     notFoundCode: "404",
@@ -917,7 +1139,7 @@ const pt: Dictionary = {
       slug: "sgp-migration-automator",
       title: "SGP Migration Automator",
       summary:
-        "Extensão para Chrome que automatizou a maior parte de uma migração real: levar cerca de 12 mil clientes do SGP antigo (.35) para o SGP novo (.53), em um processo motivado por troca de CNPJ, novas tecnologias e um novo formato de sistema. Cada cliente precisava manter a integridade contratual, técnica e financeira para o faturamento continuar correto, enquanto validações e decisões críticas permaneciam com o operador humano, em alinhamento com o Financeiro. Com a migração concluída e toda a base migrada, o projeto foi descontinuado após a migração terminar.",
+        "Migração de cerca de 12 mil clientes do SGP antigo (.35) para o novo SGP (.53), motivada por troca de CNPJ, novas tecnologias e um novo formato de sistema. Criei e operei uma extensão Chrome que automatizou o fluxo durante a migração, mantendo validações e decisões críticas com o operador humano, em alinhamento com o Financeiro. Com toda a base migrada, o projeto foi encerrado porque o trabalho terminou.",
       statusLabel: "Concluído · Descontinuado após a migração",
       visibilityLabel: "Público",
       featured: true,
@@ -1050,6 +1272,166 @@ const pt: Dictionary = {
       ],
       evidenceNote:
         "Linha do tempo, contagem de commits e médias operacionais verificadas a partir do histórico público do repositório e da documentação do projeto; dados de clientes e detalhes operacionais internos omitidos.",
+      caseStudy: {
+        metrics: {
+          eyebrow: "Impacto em números",
+          title: "O que mudou na operação",
+          items: [
+            { value: "~12 mil", label: "clientes migrados", note: "toda a base para o SGP .53" },
+            {
+              value: "−60%",
+              label: "tempo por migração",
+              note: "estimativa operacional · 6–10 min → 2–4 min",
+            },
+            {
+              value: "200–250/dia",
+              label: "ritmo médio de migrações",
+              note: "até 5 simultâneas, limite do SGP",
+            },
+            {
+              value: "4 → 2 pessoas",
+              label: "equipe planejada → operação real",
+              note: "dev/migrador + apoio do Financeiro",
+            },
+          ],
+        },
+        comparison: {
+          eyebrow: "Antes → Depois",
+          title: "Da operação manual à extensão",
+          beforeLabel: "Antes",
+          beforeSubtitle: "Fluxo manual",
+          afterLabel: "Depois",
+          afterSubtitle: "Com a extensão",
+          beforeTime: "6–10 min",
+          afterTime: "2–4 min",
+          timeUnit: "por cliente",
+          beforeItems: [
+            "Duas abas abertas, copiando dados entre sistemas.",
+            "Cerca de 16 etapas sequenciais em múltiplas telas e validações.",
+            "Alto risco de erro e retrabalho.",
+            "Equipe estimada de 4 pessoas.",
+          ],
+          afterItems: [
+            "Operador aciona e acompanha o fluxo.",
+            "Validações defensivas e intervenção humana nos casos críticos.",
+            "Até 5 migrações simultâneas, limitadas pela capacidade do SGP.",
+            "~1% de erros/retrabalho — estimativa operacional não auditada.",
+            "Operação com 2 pessoas: dev/migrador + apoio do Financeiro.",
+          ],
+        },
+        flow: {
+          eyebrow: "Fluxo",
+          title: "Sete etapas, de ponta a ponta",
+          steps: [
+            "Coletar",
+            "Validar",
+            "Desativar na origem",
+            "Ativar no destino",
+            "Provisionar ONU",
+            "Conferir online",
+            "Financeiro",
+          ],
+          note: "Exceções — cliente offline, divergência de plano ou SVA, cliente ausente no destino, boleto já emitido — interrompem o fluxo para decisão humana.",
+        },
+        architecture: {
+          eyebrow: "Arquitetura",
+          title: "Uma ponte entre os dois SGP",
+          source: { title: "SGP antigo", subtitle: ".35 · origem" },
+          bridge: { title: "Extensão Chrome", subtitle: "MV3 · operação assistida" },
+          target: { title: "SGP novo", subtitle: ".53 · destino" },
+          layersLabel: "Camadas da extensão",
+          layers: [
+            "Sidebar do operador",
+            "Service worker / fila global",
+            "Ponte autenticada",
+            "Validações defensivas",
+            "Estado por aba",
+          ],
+          caption:
+            "A extensão opera sobre as interfaces legadas do SGP e da OLT sem modificá-las; a fila global sincroniza as abas e mantém o estado sob controle. Construída em produção durante a própria migração, em paralelo a outras demandas de TI.",
+        },
+        timeline: {
+          eyebrow: "Linha do tempo",
+          title: "Da primeira linha ao encerramento",
+          items: [
+            { date: "14/04/2026", label: "Início — primeiro commit" },
+            { date: "30/04/2026", label: "Funcional 1.0 de ponta a ponta" },
+            { date: "Jun/2026", label: "Refatoração modular" },
+            { date: "26/09/2026", label: "Último commit de código" },
+            { date: "05/10/2026", label: "Migração concluída e projeto encerrado" },
+          ],
+          footnote:
+            "41 commits em 25 dias ativos ao longo de ~6 meses. O encerramento demorou mais por motivos jurídicos e administrativos.",
+        },
+        details: {
+          eyebrow: "Detalhes técnicos",
+          title: "Para quem quiser ir mais fundo",
+          intro: "O essencial está acima; aqui ficam as decisões, exceções e aprendizados de engenharia.",
+          sections: [
+            {
+              title: "Decisões principais",
+              bullets: [
+                "Sidebar em dark mode ao lado do fluxo do operador, com destaque visual no modo automático.",
+                "Camadas separadas: lógica pura em TypeScript, hooks para estado e componentes só para renderizar.",
+                "Fila global no service worker para coordenar várias abas com status sincronizado.",
+                "Ponte autenticada por eventos customizados para contornar CSP sem injeção insegura.",
+                "Schemas Zod resilientes, com fallback por campo e backup automático por cliente.",
+                "Módulos de domínio para migração, comodato e serviços.",
+              ],
+            },
+            {
+              title: "Desafios e exceções",
+              bullets: [
+                "DOM legado é frágil: seletores e tempos precisam tolerar variações de interface.",
+                "Falhas parciais — cliente offline, timeout ou divergência — param o fluxo sem deixar cadastros inconsistentes entre os sistemas.",
+                "Exceções reais: cliente comercial, troca de titularidade, cliente ausente no destino, divergência de plano/SVA e boleto já emitido.",
+                "OLTs Fiberhome são sensíveis a timing; escritas exigem atraso deliberado.",
+                "A ferramenta evoluiu em produção, enquanto a migração rodava e outras demandas de TI competiam pelo tempo.",
+              ],
+            },
+            {
+              title: "Salvaguardas operacionais",
+              bullets: [
+                "Validação cruzada de login e CPF antes de agir, evitando cliente ou aba incorretos.",
+                "Modo simulação bloqueia todas as escritas.",
+                "Atraso de 400 ms antes de cada escrita em OLT Fiberhome, definido a partir do comportamento em campo.",
+                "Backup automático por cliente antes de cada alteração; estado por aba limpo ao fechar a aba.",
+                "Operador revisa e confirma etapas críticas, em alinhamento com o Financeiro.",
+              ],
+            },
+            {
+              title: "Glossário",
+              glossary: [
+                { term: "OLT", definition: "Equipamento da operadora que conecta e gerencia clientes de fibra." },
+                { term: "ONU", definition: "Equipamento no cliente que recebe o sinal de fibra da OLT." },
+                { term: "Deauth / provisionamento", definition: "Descadastrar a ONU da OLT de origem e autorizá-la na OLT de destino." },
+                { term: "SVA", definition: "Serviço de valor agregado, como pacotes extras vinculados ao plano do cliente." },
+                { term: "CSP", definition: "Política de segurança do navegador que restringe quais scripts rodam na página." },
+                { term: "Main world", definition: "Contexto JavaScript da própria página, acessado por uma ponte autorizada." },
+                { term: "Shadow DOM", definition: "Camada isolada de HTML/CSS onde a interface da extensão renderiza sem conflitar com a página do SGP." },
+              ],
+            },
+            {
+              title: "Lições aprendidas",
+              bullets: [
+                "Verificações defensivas e estado explícito são essenciais ao automatizar sistemas que não controlamos.",
+                "Boas ferramentas para operadores ampliam o julgamento humano em vez de buscar controle totalmente autônomo.",
+                "O ritmo real depende tanto de restrições jurídicas e administrativas quanto de código.",
+              ],
+            },
+          ],
+          tooling: "Ferramentas de apoio: Biome · Knip · Lucide",
+        },
+        closing: {
+          statement:
+            "Automação com julgamento humano: a extensão acelerou o repetitivo e manteve as decisões críticas com quem conhece a operação.",
+          ctaTitle: "Quer trocar ideia sobre este estudo de caso?",
+          ctaText: "Se quiser conversar sobre a arquitetura, as decisões de engenharia ou os aprendizados da migração, entre em contato.",
+          evidenceLabel: "Evidências e estimativas",
+          evidenceText:
+            "Linha do tempo, commits e médias verificados no repositório público e na documentação do projeto. −60% é estimativa operacional pelos pontos médios de 6–10 → 2–4 min; ~1% é estimativa operacional não auditada. Dados de clientes e detalhes operacionais internos omitidos.",
+        },
+      },
     },
     {
       slug: "production-line-supervisor",

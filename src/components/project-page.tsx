@@ -5,6 +5,7 @@ import type { Locale } from "@/lib/i18n";
 import { homePath, projectPath } from "@/lib/i18n";
 import { SiteHeaderI18n } from "./site-header-i18n";
 import { SiteFooterI18n } from "./site-footer-i18n";
+import { SgpCaseStudy } from "./sgp-case-study";
 
 function Block({ title, items }: { title: string; items: string[] }) {
   return (
@@ -30,6 +31,12 @@ export function ProjectPageContent({
   dict: Dictionary;
   project: Project;
 }) {
+  if (project.caseStudy) {
+    return (
+      <SgpCaseStudy locale={locale} dict={dict} project={project} caseStudy={project.caseStudy} />
+    );
+  }
+
   const { ui } = dict;
   const home = homePath(locale);
   const currentIndex = dict.projects.findIndex((p) => p.slug === project.slug);

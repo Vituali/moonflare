@@ -4,21 +4,21 @@ import { getDictionary } from "@/lib/dictionaries";
 import { absoluteUrl, alternatePaths } from "@/lib/i18n";
 import { JsonLd, profilePageSchema } from "@/lib/jsonld";
 
-const dict = getDictionary("en");
+const dict = getDictionary("pt");
 const alts = alternatePaths("/");
 
 export const metadata: Metadata = {
   alternates: {
-    canonical: absoluteUrl(alts.en),
-    languages: { en: absoluteUrl(alts.en), "pt-BR": absoluteUrl(alts["pt-BR"]), "x-default": absoluteUrl(alts["x-default"]) },
+    canonical: absoluteUrl(alts["pt-BR"]),
+    languages: { "pt-BR": absoluteUrl(alts["pt-BR"]), en: absoluteUrl(alts.en), "x-default": absoluteUrl(alts["x-default"]) },
   },
 };
 
-export default function Home() {
+export default function HomePt() {
   return (
     <>
-      <JsonLd data={profilePageSchema("en", dict.meta.homeDescription)} />
-      <HomePage locale="en" dict={dict} />
+      <JsonLd data={profilePageSchema("pt", dict.meta.homeDescription)} />
+      <HomePage locale="pt" dict={dict} />
     </>
   );
 }
