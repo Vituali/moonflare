@@ -9,6 +9,7 @@ export type Project = {
   featured: boolean;
   domains: string[];
   stack: string[];
+  summaryMetrics?: { value: string; label: string; note?: string }[];
   links?: { label: string; href: string }[];
   context: string;
   problem: string;
@@ -19,6 +20,15 @@ export type Project = {
   challenges: string[];
   outcomes: string[];
   lessons: string[];
+  milestones?: { date: string; text: string }[];
+  impact?: {
+    intro: string;
+    steps: string[];
+    exceptions: string[];
+    closing: string;
+  };
+  glossary?: { term: string; definition: string }[];
+  tooling?: string[];
   evidenceNote?: string;
 };
 
@@ -169,54 +179,144 @@ export const projects: Project[] = [
     slug: "sgp-migration-automator",
     title: "SGP Migration Automator",
     summary:
-      "A Chrome extension that automates multi-step client migration tasks between SGP environments to reduce repetitive manual work.",
+      "A Chrome extension that automated most of a real migration of about 12k clients from the old SGP (.35) to the new SGP (.53), a move driven by a CNPJ change, new technologies and a new system format. It preserved each client’s contractual, technical and financial integrity so billing stayed correct, while critical validations and decisions remained with a human operator in alignment with Finance. With the whole client base migrated, the project was retired after the migration ended.",
     status: "Professional",
     visibility: "Public",
     featured: true,
     domains: ["Automation", "Browser Tooling", "Integration"],
-    stack: ["React", "TypeScript", "Vite", "Chrome Extension (MV3)", "CRXJS"],
+    stack: ["React 19", "TypeScript", "Vite", "Chrome Extension (MV3)", "CRXJS", "Zod"],
+    summaryMetrics: [
+      { value: "~12k", label: "clients migrated" },
+      {
+        value: "−60%",
+        label: "time per migration (operational estimate)",
+        note: "Based on 6–10 min → 2–4 min per client, using the midpoints of each range.",
+      },
+      { value: "200–250/day", label: "average migration pace" },
+      {
+        value: "5 at once",
+        label: "parallel migrations",
+        note: "Limited by SGP capacity to avoid overloading the system.",
+      },
+      {
+        value: "4 → 2 people",
+        label: "planned team → team running it",
+        note: "Dev/migrator + non-dedicated Finance support.",
+      },
+      {
+        value: "~1%",
+        label: "errors/rework with the extension",
+        note: "Operational estimate, not audited.",
+      },
+    ],
+    tooling: ["Biome", "Knip", "Lucide"],
     links: [
       {
         label: "GitHub repository",
         href: "https://github.com/Vituali/extensao-migracao",
       },
     ],
+    milestones: [
+      { date: "14 Apr 2026", text: "First commit — 2 lines. The goal was to stop migrating clients one by one by hand." },
+      { date: "30 Apr 2026", text: "“Funcional 1.0” milestone — the extension could execute the migration flow end to end." },
+      { date: "Jun 2026", text: "Modular refactor: migration, comodato and services modules, a global queue, terminal monitoring and a work-pace dashboard." },
+      { date: "26 Sep 2026", text: "Last code commit after months of hardening, stronger message typing and edge-case handling." },
+      { date: "05 Oct 2026", text: "Project closed after the whole client base was migrated. Completion took longer due to legal and administrative reasons; the tool was retired because the migration ended." },
+    ],
     context:
-      "Public tool built to support migration workflows between SGP systems, interacting directly with existing web interfaces.",
+      "SGP .35 was the old system and SGP .53 is the new one. The migration happened because of a CNPJ change, new technologies and a new system format. It was not just copying records: each client needed contractual, technical and financial integrity preserved so billing would remain correct in the new system. Built in production at ATI Internet, the extension automated most of the flow while keeping critical validations and decisions with the human operator, in alignment with Finance. The tool was built in parallel with the live migration and other IT demands, evolving alongside the operation.",
     problem:
-      "Migrating clients between environments required repetitive, error-prone steps across multiple screens and systems.",
+      "The operation needed to move the entire client base to the new system while keeping contracts, technical configuration and billing consistent — without relying on a long, repetitive, error-prone manual workflow. Manual errors and rework were not reliably measured, and any divergence in plan, contract or configuration could affect billing.",
+    impact: {
+      intro:
+        "Migrating a client was not just copying a record. A manual migration took 6 to 10 minutes and involved around 16 sequential steps across multiple screens, two open tabs and data copied between them — with plenty of room for error and rework. There were validations across both systems and the OLT, plus real exceptions that required human judgment.",
+      steps: [
+        "Select the client in the old SGP.",
+        "Check whether the plan was eligible for migration.",
+        "Check whether the client was online and avoid forcing offline clients to migrate.",
+        "Collect service and contract data.",
+        "Verify plan and SVAs, fixing divergences before completing.",
+        "Cancel the contract in the old system.",
+        "Change the client login.",
+        "Collect and edit ONU data when applicable.",
+        "Deauthenticate (deauth) the ONU on the source OLT.",
+        "Locate the client in the new system.",
+        "Activate the client at the destination.",
+        "Configure a static IP when applicable.",
+        "Provision (authorize) the ONU at the destination.",
+        "Run the model-specific command or reset when applicable.",
+        "Verify that the client came back online.",
+        "Record completion in the operational control for Finance review and billing.",
+      ],
+      exceptions: [
+        "Business client on a plan that required validation.",
+        "Offline client.",
+        "Ownership transfer not replicated.",
+        "Client missing from the new system.",
+        "Plan or SVA divergence.",
+        "Invoice already issued by another team.",
+        "Slowness or timeout on timing-sensitive OLTs.",
+      ],
+      closing:
+        "With the extension, most steps ran automatically while validations and critical decisions stayed with the operator, in alignment with Finance. Time per client varied with SGP responsiveness — not an extension limitation — and the operator stopped switching tabs and copying fields: they just started the flow and watched it run. The operation ran with 2 people: the developer responsible for the tool and the migration, plus a non-dedicated Finance person for validations and invoices. The gain was not only speed: it was a standardized flow, defensive validation, less potential rework and a sustainable operating pace.",
+    },
     constraints: [
-      "Must operate within the target systems’ web UIs and their timing/behavior quirks.",
-      "Actions need safeguards to avoid operating on the wrong client or context.",
-      "Operator remains responsible for reviewing and confirming critical steps.",
+      "Operate inside legacy SGP and OLT web interfaces, respecting each system’s timing, without modifying them.",
+      "CSP restrictions prevented naive injection into the main world — the bridge had to be authenticated and controlled.",
+      "Prevent actions on the wrong client or tab with cross-checks of login and CPF.",
+      "Fiberhome OLTs are sensitive to request timing, requiring deliberate delays before writes.",
+      "The operator remains responsible for reviewing and confirming critical steps; simulation mode must block every write.",
+      "Align the automation pace with Finance’s review and billing workflow.",
     ],
     architecture: [
-      "Manifest V3 Chrome extension with React/TypeScript UI and content-script driven automation.",
-      "Modular libraries for SGP interaction, selectors, and storage/state synchronization.",
-      "State persisted via browser extension storage to support multi-tab/operator workflows.",
+      "Chrome Manifest V3 extension with a React 19/TypeScript sidebar rendered inside Shadow DOM and automation driven by content scripts.",
+      "Service worker handles tabs, request proxying and a global queue that keeps status synchronized across tabs.",
+      "An injected script in the main world bridges the extension through token-authenticated custom events to bypass CSP safely.",
+      "Strict layering: pure TypeScript libraries (automation, selectors, storage, Zod schemas) never import React; hooks orchestrate state; components only render.",
+      "Domain modules for migration, comodato and services, each with its own hooks, components, automation and utilities.",
+      "Extension storage scoped by tab, auto-cleaned when the tab closes, with a per-client backup on every data update.",
+      "Build-time icon extraction generates inline SVGs and keeps the bundle lightweight.",
     ],
     decisions: [
-      "Used a sidebar-driven interaction model to keep automation controls close to the operator’s workflow.",
-      "Implemented validation/identity checks before actions to reduce risk of incorrect operations.",
-      "Encoded timing accommodations (e.g., delays where needed) based on observed system behavior.",
+      "Dark-mode sidebar with an RGB animation in auto mode to keep controls next to the operator’s workflow.",
+      "Cross-check client identity before acting and provide an explicit simulation mode that blocks all writes.",
+      "Add a 400 ms delay before every Fiberhome OLT write, based on observed field behavior.",
+      "Use token-authenticated custom events instead of unsafe script injection into the main world.",
+      "Resilient Zod schemas with per-field fallbacks and an automatic per-client backup before changes.",
     ],
     implementation: [
-      "Automated data collection across service/contract/network-related views.",
-      "Supported provisioning-related steps and status monitoring to assist completion of migrations.",
-      "Provided visual status feedback and modes to make progress and state explicit to the operator.",
+      "Multi-point data collection across service, contract, IP address and Wi-Fi credential views.",
+      "ONU deauth on the source OLT and provisioning on the destination, with online status watch and a visual alert once the client returns.",
+      "Global queue in the service worker so multiple tabs work together with automatic status updates.",
+      "Work-pace dashboard in the sidebar, keyboard shortcuts to move between steps and URL-based automatic client search.",
     ],
     challenges: [
-      "Dealing with variability and fragility of DOM-driven automation on legacy/third-party interfaces.",
-      "Ensuring the tool accelerates work without hiding important verification steps from the human operator.",
+      "DOM-driven automation on legacy interfaces is fragile: selectors and timing must tolerate changes and variations.",
+      "Designing for partial failures — offline clients, timeouts or divergences needed to stop the flow safely without leaving the client inconsistent between systems.",
+      "Keeping a sustainable operating pace while legal and administrative deadlines defined the real migration window.",
+      "Accelerating work without removing human review from critical steps.",
     ],
     outcomes: [
-      "A focused automation tool with documented features and versioned releases in the public repository.",
-      "Operational time savings are not publicly quantified.",
+      "The entire client base moved to SGP .53 with contractual, technical and financial integrity preserved.",
+      "A standardized, validated flow sustained the operation’s daily billing and review routine.",
+      "41 commits across 25 active days over roughly 6 months — from a 2-line first commit to a production tool.",
     ],
     lessons: [
-      "Defensive checks and explicit state are essential when automating against systems you don’t control.",
+      "Defensive checks and explicit state are essential when automating systems you don’t control.",
       "Good operator tooling augments human judgment instead of attempting full unattended control.",
+      "Real-world delivery pace depends on legal and administrative constraints as much as code — tooling should keep operators fast through the wait.",
     ],
+    glossary: [
+      { term: "OLT", definition: "Operator equipment that connects and manages fiber clients." },
+      { term: "ONU", definition: "Equipment installed at the client’s site that receives the fiber signal from the OLT." },
+      { term: "Deauth / provisioning", definition: "Removing the ONU from the source OLT (deauth) and authorizing it on the destination OLT (provisioning)." },
+      { term: "SVA", definition: "Value-added service, such as extra packages or features attached to the client’s plan." },
+      { term: "CSP", definition: "Browser security policy that restricts which scripts may run on a page." },
+      { term: "Main world", definition: "The page’s own JavaScript context, which an extension can only reach through an authorized bridge." },
+      { term: "Shadow DOM", definition: "An isolated HTML/CSS layer where the extension UI renders without conflicting with the SGP page." },
+    ],
+    evidenceNote:
+      "Timeline, commit counts and operational averages verified from the public repository history and project documentation; client data and internal operational details omitted.",
   },
   {
     slug: "production-line-supervisor",
